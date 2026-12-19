@@ -8,7 +8,7 @@ _session_histories : dict[str, InMemoryChatMessageHistory] = {}
 
 def get_session_history(session_id: str) -> InMemoryChatMessageHistory:
     if not session_id in _session_histories:
-        _session_histories[session_id]= InMemoryChatMessageHistory
+        _session_histories[session_id]= InMemoryChatMessageHistory()
     return _session_histories[session_id]
 
 def get_messages(session_id: str) -> list[BaseMessage]:

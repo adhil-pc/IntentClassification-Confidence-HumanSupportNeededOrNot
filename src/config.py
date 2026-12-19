@@ -14,7 +14,7 @@ class ConfigurationError(Exception):
     """
 
 def get_ollama_url() -> str:
-    base_url=os.getenv("OLLAMA_BASE_URL","").strip()
+    base_url=os.getenv("OLLAMA_BASE_URL","mistral").strip()
 
     if base_url=="" or base_url=="your_base_url":
         raise ConfigurationError("The Base URL is missing, Please provide it.")
@@ -28,7 +28,7 @@ def get_ollama_model() -> str:
     Output: the model name. Raise ConfigurationError when it is missing.
     
     """
-    model_name = os.getenv("OLLAMA_CHAT_MODEL","").strip()
+    model_name = os.getenv("OLLAMA_CHAT_MODEL","http://localhost:11434").strip()
     if model_name == "":
         raise ConfigurationError(
             "The OLLAMA Model name is missing.\n\n"

@@ -36,8 +36,11 @@ def create_chat_prompt() -> ChatPromptTemplate:
     # That Human Message holds the cusotmers latest question.
     human_message_prompt = HumanMessagePromptTemplate.from_template("{user_message}")
 
+
+    #MessagesPlaceholder inserts the Saved HumanMessages and AIMessage objects
+    #between the instructions and the new question.
     return ChatPromptTemplate([
         system_message_prompt,
-        MessagesPlaceholder(variable_name="histroy"),
+        MessagesPlaceholder(variable_name="history"),#it injects an existing list of messages into a prompt template at runtime.
         human_message_prompt
     ])

@@ -16,7 +16,7 @@ def message_to_text(ai_message) -> str:
 
     if isinstance(content, list):
         text_parts= []
-        for block in text_parts:
+        for block in content:
             if isinstance(block, str):
                 text_parts.append(block)
             elif isinstance(block, dict):
@@ -54,8 +54,9 @@ def get_chat_response(session_id: str, user_message:str, model=None) -> SupportR
         #These keys match the placeholders in the prompt template.
         ai_message = chain.invoke({
             "history":history,
-            "user_message":user_message,
             "format_instructions":parser.get_format_instructions(),
+            "user_message":user_message,
+            
         })
     except Exception:
         # Connection failured, a rejected URL, and etc show a short explanation only.
@@ -76,7 +77,7 @@ def get_chat_response(session_id: str, user_message:str, model=None) -> SupportR
 
     #Save the customer text and customer facing reply fro next run
     add_user_message(session_id, user_message)
-    add_ai_message(session_id, ai_message)
+    add_ai_message(session_id, parsed.response)
 
     return parsed
     
