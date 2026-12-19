@@ -44,3 +44,13 @@ def parse_support_response(parser:PydanticOutputParser, model_text:str) ->Suppor
         else:
             lines=lines[1:]
         text = "\n".join(lines).strip()
+
+    try:
+        return parser.parse(text)
+    except (OutputParserException, ValidationError, ValueError):
+        return SupportResponse(
+            response="I'm Sorry, I could not able to generate a complete answer. Please try again !!!",
+            intent ="Other",
+            confidence=0.0,
+            requires_human_support=True,
+        )
