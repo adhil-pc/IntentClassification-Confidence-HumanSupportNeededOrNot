@@ -2,3 +2,4 @@ python-dotenv
 langchain-ollama
 langchain-core
 pydantic
+streamlit
